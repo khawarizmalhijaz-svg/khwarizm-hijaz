@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خوارزم الحجاز | سجّل اهتمامك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:        #200B0E;
+      --bg2:       #2E1014;
+      --bg-card:   #381317;
+      --gold:      #C9974E;
+      --gold-l:    #DEB878;
+      --gold-dim:  rgba(201,151,78,0.12);
+      --cream:     #F2E8D9;
+      --text:      #F2E8D9;
+      --text-dim:  rgba(242,232,217,0.55);
+      --border:    rgba(201,151,78,0.28);
+      --shadow:    rgba(0,0,0,0.5);
+      --input-bg:       rgba(242,232,217,0.07);
+      --input-bg-focus: rgba(242,232,217,0.13);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");background-size:200px;pointer-events:none;z-index:0;opacity:0.5}
+    body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 40%,rgba(201,151,78,0.07) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 85% 20%,rgba(201,151,78,0.05) 0%,transparent 60%);pointer-events:none;z-index:0}
+    .page-wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 24px}
+    header{padding:48px 0 36px;text-align:center;position:relative}
+    .deco-tr{position:absolute;top:36px;left:0;display:flex;flex-direction:column;gap:7px}
+    .deco-tr span{display:block;height:1px;background:var(--gold);opacity:0.45}
+    .deco-tr span:nth-child(1){width:90px}.deco-tr span:nth-child(2){width:55px}
+    .deco-br{position:absolute;bottom:0;right:0;display:flex;flex-direction:column;gap:7px}
+    .deco-br span{display:block;height:1px;background:var(--gold);opacity:0.4}
+    .deco-br span:nth-child(1){width:70px}.deco-br span:nth-child(2){width:45px}
+    .logo-row{display:inline-flex;align-items:center;gap:22px;margin-bottom:18px}
+    .brand-name{font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1.15;text-align:right;letter-spacing:0.01em}
+    .arch-svg{width:78px;flex-shrink:0}
+    .h-rule{width:240px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);margin:0 auto 6px}
+    .h-rule.thin{width:130px;opacity:0.45;margin-top:4px}
+    .tagline{font-size:0.88rem;font-weight:400;color:var(--text-dim);letter-spacing:0.06em;margin-top:10px}
+    .intro-band{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin:10px 0 36px;padding:18px;background:var(--gold-dim);border:1px solid var(--border);border-radius:12px}
+    .intro-item{display:flex;align-items:center;gap:8px;font-size:0.88rem;color:var(--text-dim)}
+    .intro-item .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+    .sec-title{text-align:center;margin-bottom:32px}
+    .sec-title h2{font-size:1.65rem;font-weight:800;color:var(--gold-l);margin-bottom:6px}
+    .sec-title p{font-size:0.9rem;color:var(--text-dim)}
+    .form-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:40px 36px;position:relative;overflow:hidden;box-shadow:0 24px 60px var(--shadow)}
+    .form-card::before{content:'';position:absolute;top:0;left:0;width:220px;height:200px;background:radial-gradient(circle at top left,rgba(201,151,78,0.1),transparent 70%);pointer-events:none}
+    .form-card::after{content:'';position:absolute;bottom:-30px;right:-20px;width:180px;height:220px;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 100 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5,140 L5,65 C5,20 50,3 50,3 C50,3 95,20 95,65 L95,140 Z' fill='none' stroke='rgba(201,151,78,0.07)' stroke-width='4'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;position:relative;z-index:1}
+    .fg{display:flex;flex-direction:column;gap:7px}
+    .fg.full{grid-column:1/-1}
+    .fg label{font-size:0.82rem;font-weight:600;color:var(--gold-l);letter-spacing:0.03em}
+    .fg label .req{color:#e07070;margin-right:2px}
+
+    /* ── CREAM WARM INPUTS ── */
+    input,select,textarea{
+      background:var(--input-bg);
+      border:1px solid var(--border);
+      border-radius:9px;padding:12px 15px;
+      color:var(--cream);
+      font-family:'Tajawal',sans-serif;font-size:0.93rem;
+      transition:border-color .25s,box-shadow .25s,background .25s;
+      direction:rtl;width:100%;outline:none}
+    input:focus,select:focus,textarea:focus{
+      border-color:var(--gold);
+      box-shadow:0 0 0 3px rgba(201,151,78,0.15);
+      background:var(--input-bg-focus)}
+    input::placeholder,textarea::placeholder{color:rgba(242,232,217,0.30);font-size:0.88rem}
+    select option{background:#2E1014;color:var(--cream)}
+    textarea{resize:vertical;min-height:95px}
+
+    .radio-pills{display:flex;flex-wrap:wrap;gap:9px}
+    .rpill{display:none}
+    .rpill+label{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--border);border-radius:50px;cursor:pointer;font-size:0.84rem;color:var(--text-dim);transition:all .2s;user-select:none}
+    .rpill+label::before{content:'';width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold);flex-shrink:0;transition:background .2s}
+    .rpill:checked+label{border-color:var(--gold);color:var(--gold-l);background:var(--gold-dim)}
+    .rpill:checked+label::before{background:var(--gold);box-shadow:0 0 0 2px rgba(201,151,78,0.25)}
+    .form-divider{grid-column:1/-1;display:flex;align-items:center;gap:12px;color:var(--text-dim);font-size:0.78rem;letter-spacing:0.05em}
+    .form-divider::before,.form-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+    .submit-btn{grid-column:1/-1;background:linear-gradient(135deg,#C9974E 0%,#A07230 50%,#C9974E 100%);background-size:200% 100%;color:#1A0608;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:800;padding:15px 40px;border:none;border-radius:10px;cursor:pointer;transition:background-position .4s,transform .15s,box-shadow .3s;letter-spacing:0.04em;box-shadow:0 6px 24px rgba(201,151,78,0.25);margin-top:6px}
+    .submit-btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 32px rgba(201,151,78,0.38)}
+    .submit-btn:active{transform:translateY(0)}
+    .submit-btn:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+    .wa-section{text-align:center;margin:32px 0 20px}
+    .wa-section p{font-size:0.85rem;color:var(--text-dim);margin-bottom:12px}
+    .wa-btn{display:inline-flex;align-items:center;gap:10px;background:#1FAD54;color:#fff;font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.98rem;padding:12px 28px;border-radius:50px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 4px 20px rgba(31,173,84,0.3)}
+    .wa-btn:hover{background:#25D366;transform:translateY(-2px);box-shadow:0 8px 28px rgba(31,173,84,0.4)}
+    .wa-btn svg{width:20px;height:20px;fill:#fff}
+    .wa-fab{position:fixed;bottom:28px;left:28px;width:58px;height:58px;background:#1FAD54;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 22px rgba(31,173,84,0.45);text-decoration:none;z-index:999;transition:transform .2s,box-shadow .2s}
+    .wa-fab:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(31,173,84,0.55)}
+    .wa-fab svg{width:30px;height:30px;fill:white}
+    footer{text-align:center;padding:28px 0 40px;color:var(--text-dim);font-size:0.78rem}
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(20,6,8,0.92);z-index:2000;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px)}
+    .modal-bg.open{display:flex}
+    .modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:48px 40px;max-width:440px;width:100%;text-align:center;animation:popIn .35s cubic-bezier(0.34,1.56,0.64,1)}
+    @keyframes popIn{from{transform:scale(0.85);opacity:0}to{transform:scale(1);opacity:1}}
+    .modal-icon{font-size:3.5rem;margin-bottom:18px}
+    .modal-box h3{font-size:1.6rem;font-weight:800;color:var(--gold);margin-bottom:10px}
+    .modal-box p{font-size:0.92rem;color:var(--text-dim);line-height:1.7;margin-bottom:28px}
+    .modal-close{background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:600;padding:10px 32px;border-radius:8px;cursor:pointer;transition:background .2s}
+    .modal-close:hover{background:var(--gold-dim)}
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-card{padding:28px 20px}.brand-name{font-size:1.8rem}.arch-svg{width:60px}.intro-band{gap:14px}.wa-fab{bottom:20px;left:20px;width:52px;height:52px}}
+    .fade-up{opacity:0;transform:translateY(22px);animation:fadeUp .6s ease forwards}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+    .fade-up:nth-child(1){animation-delay:.05s}.fade-up:nth-child(2){animation-delay:.15s}.fade-up:nth-child(3){animation-delay:.25s}.fade-up:nth-child(4){animation-delay:.35s}
+    @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/966536633512?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9" class="wa-fab" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" fill="white"/></svg>
+</a>
+
+<div class="page-wrap">
+  <header>
+    <div class="deco-tr"><span></span><span></span></div>
+    <div class="deco-br"><span></span><span></span></div>
+    <div class="logo-row fade-up">
+      <div class="brand-name">خوارزم<br>الحجاز</div>
+      <svg class="arch-svg" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="archClip"><path d="M13,138 L13,66 C13,28 50,10 50,10 C50,10 87,28 87,66 L87,138 Z"/></clipPath></defs>
+        <path d="M5,140 L5,64 C5,22 50,2 50,2 C50,2 95,22 95,64 L95,140 Z" fill="none" stroke="#C9974E" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M13,138 L13,66 C13,28 50,10 50,10 C50,10 87,28 87,66 L87,138 Z" fill="none" stroke="#C9974E" stroke-width="2.2"/>
+        <g clip-path="url(#archClip)" stroke="#C9974E" stroke-width="1.4" opacity="0.75">
+          <line x1="-40" y1="138" x2="88" y2="10"/><line x1="-20" y1="138" x2="108" y2="10"/>
+          <line x1="0" y1="138" x2="128" y2="10"/><line x1="13" y1="138" x2="141" y2="10"/>
+          <line x1="33" y1="138" x2="161" y2="10"/><line x1="53" y1="138" x2="181" y2="10"/>
+          <line x1="73" y1="138" x2="201" y2="10"/><line x1="87" y1="138" x2="215" y2="10"/>
+          <line x1="-40" y1="10" x2="88" y2="138"/><line x1="-20" y1="10" x2="108" y2="138"/>
+          <line x1="0" y1="10" x2="128" y2="138"/><line x1="13" y1="10" x2="141" y2="138"/>
+          <line x1="33" y1="10" x2="161" y2="138"/><line x1="53" y1="10" x2="181" y2="138"/>
+          <line x1="73" y1="10" x2="201" y2="138"/><line x1="87" y1="10" x2="215" y2="138"/>
+        </g>
+        <line x1="5" y1="140" x2="95" y2="140" stroke="#C9974E" stroke-width="4.5"/>
+      </svg>
+    </div>
+    <div class="h-rule fade-up"></div>
+    <div class="h-rule thin fade-up"></div>
+    <p class="tagline fade-up">شركة تسويق عقاري متخصصة | منطقة الحجاز</p>
+  </header>
+
+  <div class="intro-band fade-up">
+    <div class="intro-item"><span class="dot"></span> بيع وشراء العقارات</div>
+    <div class="intro-item"><span class="dot"></span> تسويق وإدارة الأملاك</div>
+    <div class="intro-item"><span class="dot"></span> استثمار وتطوير عقاري</div>
+    <div class="intro-item"><span class="dot"></span> وساطة عقارية معتمدة</div>
+  </div>
+
+  <div class="sec-title fade-up">
+    <h2>سجّل اهتمامك معنا</h2>
+    <p>سواء كنت تبحث عن عقار أو تودّ تسويق عقارك — فريقنا جاهز لخدمتك</p>
+  </div>
+
+  <div class="form-card fade-up">
+    <form id="leadForm" novalidate>
+      <div class="form-grid">
+        <div class="fg">
+          <label for="fn">الاسم الكامل <span class="req">*</span></label>
+          <input type="text" id="fn" placeholder="محمد العمري" required autocomplete="name">
+        </div>
+        <div class="fg">
+          <label for="fph">رقم الجوال <span class="req">*</span></label>
+          <input type="tel" id="fph" placeholder="05XXXXXXXX" required dir="ltr" autocomplete="tel">
+        </div>
+        <div class="fg">
+          <label for="fem">البريد الإلكتروني</label>
+          <input type="email" id="fem" placeholder="example@email.com" dir="ltr" autocomplete="email">
+        </div>
+        <div class="fg">
+          <label for="fct">المدينة / المنطقة <span class="req">*</span></label>
+          <select id="fct" required>
+            <option value="">— اختر المدينة —</option>
+            <option>جدة</option><option>مكة المكرمة</option><option>الطائف</option>
+            <option>رابغ</option><option>ينبع</option><option>المدينة المنورة</option>
+            <option>الليث</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="fg full">
+          <label for="fct2">صفتك / نوع العميل <span class="req">*</span></label>
+          <select id="fct2" required>
+            <option value="">— اختر صفتك —</option>
+            <option>مالك عقار</option><option>وسيط عقاري</option><option>وكيل عقاري</option>
+            <option>مطور عقاري</option><option>مستثمر</option>
+            <option>راغب في شراء عقار</option><option>راغب في استئجار عقار</option>
+            <option>شركة أو مؤسسة</option>
+          </select>
+        </div>
+        <div class="form-divider">طبيعة الطلب <span class="req" style="color:#e07070;margin-right:4px">*</span></div>
+        <div class="fg full">
+          <div class="radio-pills">
+            <input class="rpill" type="radio" name="svc" id="s1" value="بيع عقار"><label for="s1">بيع عقار</label>
+            <input class="rpill" type="radio" name="svc" id="s2" value="شراء عقار"><label for="s2">شراء عقار</label>
+            <input class="rpill" type="radio" name="svc" id="s3" value="تأجير عقار"><label for="s3">تأجير عقار</label>
+            <input class="rpill" type="radio" name="svc" id="s4" value="إدارة عقار"><label for="s4">إدارة عقار</label>
+            <input class="rpill" type="radio" name="svc" id="s5" value="استثمار عقاري"><label for="s5">استثمار عقاري</label>
+            <input class="rpill" type="radio" name="svc" id="s6" value="تسويق عقاري"><label for="s6">تسويق عقاري</label>
+          </div>
+        </div>
+        <div class="fg">
+          <label for="fpt">نوع العقار</label>
+          <select id="fpt">
+            <option value="">— اختر نوع العقار —</option>
+            <option>شقة</option><option>فيلا</option><option>أرض</option><option>دور</option>
+            <option>مكتب تجاري</option><option>مجمع سكني</option><option>عمارة</option>
+            <option>مستودع</option><option>فندق / شقق فندقية</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="fbg">الميزانية التقريبية</label>
+          <select id="fbg">
+            <option value="">— اختر الميزانية —</option>
+            <option>أقل من 500,000 ريال</option><option>500,000 – 1,000,000 ريال</option>
+            <option>1,000,000 – 2,000,000 ريال</option><option>2,000,000 – 5,000,000 ريال</option>
+            <option>5,000,000 – 10,000,000 ريال</option><option>أكثر من 10,000,000 ريال</option>
+            <option>قابل للتفاوض</option>
+          </select>
+        </div>
+        <div class="fg full">
+          <label for="fsr">كيف وصلت إلينا؟</label>
+          <select id="fsr">
+            <option value="">— اختر —</option>
+            <option>إنستغرام</option><option>تويتر / إكس</option><option>واتساب</option>
+            <option>صديق أو معرفة</option><option>بحث جوجل</option><option>إعلان مدفوع</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="fg full">
+          <label for="fnt">تفاصيل إضافية</label>
+          <textarea id="fnt" placeholder="صف طلبك بإيجاز... (الموقع المفضل، المساحة، أي متطلبات خاصة)"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="wa-section">
+    <p>أو تواصل معنا مباشرةً عبر واتساب</p>
+    <a href="https://wa.me/966536633512?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9" class="wa-btn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" fill="white"/></svg>
+      تواصل الآن على واتساب
+    </a>
+  </div>
+
+  <footer>
+    <div style="width:50px;height:1px;background:var(--gold);margin:0 auto 14px;opacity:0.35;"></div>
+    جميع الحقوق محفوظة © خوارزم الحجاز 2025
+  </footer>
+</div>
+
+<div class="modal-bg" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">✅</div>
+    <h3>تم استلام طلبك بنجاح!</h3>
+    <p>شكراً لتواصلك مع <strong>خوارزم الحجاز</strong><br>سيتواصل معك فريقنا المتخصص في أقرب وقت ممكن</p>
+    <button class="modal-close" onclick="closeModal()">تسجيل طلب جديد</button>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════
+   ضع رابط Google Apps Script بعد نشره هنا:
+   ════════════════════════════════════════════════ */
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyR10yzNog5icpEQMoySoubAbgeU609DaOoH8UyMKYOh5lki3ttRlh8wElP_NSZ3MWRCA/exec";
+/* ════════════════════════════════════════════════ */
+
+document.getElementById("leadForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const name=document.getElementById("fn").value.trim();
+  const phone=document.getElementById("fph").value.trim();
+  const city=document.getElementById("fct").value;
+  const clientType=document.getElementById("fct2").value;
+  const svcEl=document.querySelector('input[name="svc"]:checked');
+  const service=svcEl?svcEl.value:"";
+  if(!name||!phone||!city||!clientType||!service){
+    shakeCard();alert("الرجاء تعبئة جميع الحقول الإلزامية (*)");return;
+  }
+  if(!/^05\d{8}$/.test(phone.replace(/\s/g,""))){
+    alert("رقم الجوال غير صحيح. يجب أن يبدأ بـ 05 ويتكوّن من 10 أرقام");return;
+  }
+  const btn=document.getElementById("submitBtn");
+  btn.disabled=true;btn.textContent="جاري الإرسال...";
+  const payload={
+    timestamp:new Date().toLocaleString("ar-SA",{timeZone:"Asia/Riyadh"}),
+    source:"صفحة الهبوط",name,phone,
+    email:document.getElementById("fem").value.trim(),
+    city,clientType,service,
+    propType:document.getElementById("fpt").value,
+    budget:document.getElementById("fbg").value,
+    referral:document.getElementById("fsr").value,
+    notes:document.getElementById("fnt").value.trim()
+  };
+  if(SHEET_URL!=="https://script.google.com/macros/s/AKfycbyR10yzNog5icpEQMoySoubAbgeU609DaOoH8UyMKYOh5lki3ttRlh8wElP_NSZ3MWRCA/exec"){
+    try{
+      await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    }catch(err){console.warn(err);}
+  }
+  btn.disabled=false;btn.textContent="إرسال الطلب";
+  document.getElementById("successModal").classList.add("open");
+});
+function closeModal(){
+  document.getElementById("successModal").classList.remove("open");
+  document.getElementById("leadForm").reset();
+}
+function shakeCard(){
+  const c=document.querySelector(".form-card");
+  c.style.animation="none";requestAnimationFrame(()=>{c.style.animation="shake .4s ease";});
+}
+</script>
+</body>
+</html>

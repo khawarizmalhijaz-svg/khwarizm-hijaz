@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خوارزم الحجاز | المجلة العقارية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#200B0E; --bg2:#2E1014; --bg3:#3A1317;
+      --gold:#C9974E; --gold-l:#DEB878; --gold-xl:#F0D090;
+      --gold-d:rgba(201,151,78,0.12); --gold-d2:rgba(201,151,78,0.22);
+      --cream:#F2E8D9; --text:#F2E8D9; --text-dim:rgba(242,232,217,0.55);
+      --border:rgba(201,151,78,0.22); --shadow:rgba(0,0,0,0.55);
+      --input-bg:rgba(242,232,217,0.07); --input-bg-focus:rgba(242,232,217,0.13);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Tajawal','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 10% 30%,rgba(201,151,78,0.05) 0%,transparent 70%),radial-gradient(ellipse 50% 35% at 90% 70%,rgba(201,151,78,0.04) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+    /* ── NAVBAR ── */
+    .navbar{position:sticky;top:0;z-index:500;background:rgba(32,11,14,0.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);padding:0 32px}
+    .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+    .nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+    .nav-brand{font-size:1.25rem;font-weight:900;color:var(--gold);line-height:1.2}
+    .nav-arch{width:38px}
+    .nav-links{display:flex;align-items:center;gap:6px}
+    .nav-link{font-size:0.85rem;font-weight:500;color:var(--text-dim);padding:7px 14px;border-radius:6px;cursor:pointer;transition:color .2s,background .2s;text-decoration:none;border:none;background:transparent;font-family:'Tajawal',sans-serif}
+    .nav-link:hover{color:var(--gold);background:var(--gold-d)}
+    .nav-link.active{color:var(--gold);background:var(--gold-d)}
+    .nav-cta{background:linear-gradient(135deg,#C9974E,#9A6E30);color:#1A0608;font-weight:800;font-size:0.84rem;padding:8px 20px;border-radius:8px;text-decoration:none;transition:opacity .2s,transform .15s}
+    .nav-cta:hover{opacity:0.88;transform:translateY(-1px)}
+
+    /* ── HERO ── */
+    .hero{position:relative;z-index:1;text-align:center;padding:70px 24px 50px;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(201,151,78,0.06) 0%,transparent 100%);pointer-events:none}
+    .hero-arch-bg{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;opacity:0.04;pointer-events:none}
+    .hero-label{display:inline-block;font-size:0.78rem;font-weight:600;color:var(--gold);letter-spacing:0.18em;border:1px solid var(--border);padding:5px 18px;border-radius:50px;margin-bottom:20px;background:var(--gold-d)}
+    .hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;color:var(--text);line-height:1.2;margin-bottom:12px}
+    .hero h1 span{color:var(--gold)}
+    .hero p{font-size:0.95rem;color:var(--text-dim);max-width:520px;margin:0 auto 30px;line-height:1.8}
+    .stats-row{display:inline-flex;gap:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2)}
+    .stat-item{padding:14px 28px;text-align:center;border-left:1px solid var(--border)}
+    .stat-item:last-child{border-left:none}
+    .stat-num{font-size:1.6rem;font-weight:900;color:var(--gold);line-height:1}
+    .stat-lbl{font-size:0.75rem;color:var(--text-dim);margin-top:3px}
+
+    /* ── FILTERS ── */
+    .filters-wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 32px}
+    .filters-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px 18px}
+    .filter-label{font-size:0.78rem;color:var(--text-dim);font-weight:600;letter-spacing:0.06em;margin-left:6px}
+    .filter-btn{font-family:'Tajawal',sans-serif;font-size:0.84rem;font-weight:500;color:var(--text-dim);background:transparent;border:1px solid transparent;padding:7px 16px;border-radius:8px;cursor:pointer;transition:all .2s}
+    .filter-btn:hover{color:var(--gold-l);border-color:var(--border)}
+    .filter-btn.active{color:var(--gold);background:var(--gold-d);border-color:var(--gold)}
+    .filter-sep{width:1px;height:24px;background:var(--border);margin:0 4px}
+    .search-wrap{margin-right:auto;position:relative}
+    .search-wrap input{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:8px 14px 8px 34px;color:var(--cream);font-family:'Tajawal',sans-serif;font-size:0.84rem;direction:rtl;outline:none;transition:border-color .2s;width:200px}
+    .search-wrap input:focus{border-color:var(--gold);background:var(--input-bg-focus)}
+    .search-wrap input::placeholder{color:rgba(242,232,217,0.30);font-size:0.8rem}
+    .search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:0.85rem;pointer-events:none}
+
+    /* ── GRID ── */
+    .grid-wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 60px}
+    .grid-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .grid-count{font-size:0.85rem;color:var(--text-dim)}
+    .grid-count span{color:var(--gold);font-weight:700}
+    .prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+
+    /* ── PROP CARD ── */
+    .prop-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;animation:cardIn .5s ease both}
+    @keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .prop-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px var(--shadow),0 0 0 1px rgba(201,151,78,0.2);border-color:rgba(201,151,78,0.35)}
+    .card-img{position:relative;height:200px;overflow:hidden;background:var(--bg3)}
+    .card-img svg{width:100%;height:100%}
+    .card-badge{position:absolute;top:14px;right:14px;font-size:0.75rem;font-weight:700;padding:5px 12px;border-radius:50px;letter-spacing:0.04em}
+    .badge-sale{background:#C9974E;color:#1A0608}
+    .badge-rent{background:#4E8FC9;color:#fff}
+    .badge-invest{background:#6CBF80;color:#0A1F0E}
+    .card-type-tag{position:absolute;bottom:14px;right:14px;background:rgba(20,6,8,0.75);backdrop-filter:blur(6px);border:1px solid var(--border);font-size:0.75rem;color:var(--gold-l);padding:4px 12px;border-radius:6px}
+    .card-body{padding:20px 20px 16px}
+    .card-title{font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:6px;line-height:1.3}
+    .card-location{font-size:0.8rem;color:var(--text-dim);margin-bottom:14px;display:flex;align-items:center;gap:5px}
+    .card-location::before{content:'📍';font-size:0.72rem}
+    .card-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:16px;background:var(--bg3)}
+    .cs-item{flex:1;text-align:center;padding:9px 6px;border-left:1px solid var(--border);font-size:0.78rem}
+    .cs-item:last-child{border-left:none}
+    .cs-val{font-size:0.95rem;font-weight:700;color:var(--gold-l)}
+    .cs-lbl{font-size:0.68rem;color:var(--text-dim);margin-top:2px}
+    .card-desc{font-size:0.8rem;color:var(--text-dim);line-height:1.6;margin-bottom:16px}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border)}
+    .card-price{font-size:1.15rem;font-weight:900;color:var(--gold);line-height:1}
+    .card-price small{font-size:0.72rem;font-weight:400;color:var(--text-dim);display:block}
+    .interest-btn{background:linear-gradient(135deg,#C9974E,#9A6E30);color:#1A0608;font-family:'Tajawal',sans-serif;font-weight:800;font-size:0.82rem;padding:9px 18px;border:none;border-radius:8px;cursor:pointer;transition:opacity .2s,transform .15s}
+    .interest-btn:hover{opacity:0.88;transform:translateY(-1px)}
+    .empty-state{grid-column:1/-1;text-align:center;padding:80px 20px}
+    .empty-state .icon{font-size:3rem;margin-bottom:16px}
+    .empty-state h3{color:var(--gold-l);font-size:1.2rem;margin-bottom:8px}
+    .empty-state p{color:var(--text-dim);font-size:0.88rem}
+
+    /* ── INTEREST MODAL ── */
+    .overlay{display:none;position:fixed;inset:0;background:rgba(16,4,6,0.92);z-index:1000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+    .overlay.open{display:flex}
+    .modal{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:36px 32px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;position:relative;animation:popIn .3s cubic-bezier(0.34,1.56,0.64,1)}
+    @keyframes popIn{from{transform:scale(0.88);opacity:0}to{transform:scale(1);opacity:1}}
+    .modal-close-x{position:absolute;top:16px;left:16px;background:transparent;border:1px solid var(--border);color:var(--text-dim);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+    .modal-close-x:hover{border-color:var(--gold);color:var(--gold)}
+    .modal-prop-info{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:24px;display:flex;align-items:center;gap:14px}
+    .mpi-arch{width:36px;flex-shrink:0}
+    .mpi-title{font-size:0.95rem;font-weight:700;color:var(--gold-l)}
+    .mpi-loc{font-size:0.78rem;color:var(--text-dim);margin-top:3px}
+    .modal h3{font-size:1.3rem;font-weight:800;color:var(--gold);margin-bottom:6px}
+    .modal>p{font-size:0.84rem;color:var(--text-dim);margin-bottom:24px;line-height:1.6}
+    /* Cream inputs in modal */
+    .mfg{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+    .mfg label{font-size:0.8rem;font-weight:600;color:var(--gold-l)}
+    .mfg label .req{color:#e07070}
+    .mfg input,.mfg select,.mfg textarea{background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--cream);font-family:'Tajawal',sans-serif;font-size:0.9rem;direction:rtl;outline:none;width:100%;transition:border-color .2s,background .2s}
+    .mfg input:focus,.mfg select:focus,.mfg textarea:focus{border-color:var(--gold);background:var(--input-bg-focus)}
+    .mfg input::placeholder{color:rgba(242,232,217,0.30)}
+    .mfg select option{background:#2E1014;color:var(--cream)}
+    .mfg textarea{resize:vertical;min-height:70px}
+    .modal-submit{width:100%;background:linear-gradient(135deg,#C9974E,#9A6E30);color:#1A0608;font-family:'Tajawal',sans-serif;font-weight:800;font-size:1rem;padding:13px;border:none;border-radius:9px;cursor:pointer;margin-top:8px;transition:opacity .2s}
+    .modal-submit:hover{opacity:0.88}
+    .modal-submit:disabled{opacity:0.5;cursor:not-allowed}
+
+    /* ── SUCCESS MODAL ── */
+    .success-modal{display:none;position:fixed;inset:0;background:rgba(16,4,6,0.92);z-index:1100;align-items:center;justify-content:center;padding:20px}
+    .success-modal.open{display:flex}
+    .suc-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:48px 36px;max-width:420px;width:100%;text-align:center;animation:popIn .35s cubic-bezier(0.34,1.56,0.64,1)}
+    .suc-box .icon{font-size:3.5rem;margin-bottom:18px}
+    .suc-box h3{font-size:1.5rem;font-weight:800;color:var(--gold);margin-bottom:10px}
+    .suc-box p{font-size:0.9rem;color:var(--text-dim);line-height:1.7;margin-bottom:28px}
+    .suc-close{background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:600;padding:10px 32px;border-radius:8px;cursor:pointer;transition:background .2s}
+    .suc-close:hover{background:var(--gold-d)}
+
+    /* ── WA FAB ── */
+    .wa-fab{position:fixed;bottom:28px;left:28px;width:56px;height:56px;background:#1FAD54;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(31,173,84,0.4);text-decoration:none;z-index:900;transition:transform .2s,box-shadow .2s}
+    .wa-fab:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(31,173,84,0.5)}
+    .wa-fab svg{width:28px;height:28px;fill:white}
+
+    /* ── FOOTER ── */
+    footer{position:relative;z-index:1;background:var(--bg2);border-top:1px solid var(--border);padding:32px 24px;text-align:center}
+    .footer-inner{max-width:1200px;margin:0 auto}
+    .footer-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px}
+    .footer-brand{font-size:1.2rem;font-weight:900;color:var(--gold)}
+    .footer-arch{width:36px}
+    .footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:14px;flex-wrap:wrap}
+    .footer-links a{color:var(--text-dim);font-size:0.82rem;text-decoration:none;transition:color .2s}
+    .footer-links a:hover{color:var(--gold)}
+    .footer-copy{font-size:0.76rem;color:var(--text-dim)}
+
+    @media(max-width:768px){
+      .nav-links{display:none}
+      .prop-grid{grid-template-columns:1fr}
+      .search-wrap input{width:150px}
+      .modal{padding:28px 20px}
+    }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/966536633512?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%D9%91%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D9%88%D8%B6%D8%A9" class="wa-fab" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg class="nav-arch" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="nc"><path d="M13,138 L13,66 C13,28 50,10 50,10 C50,10 87,28 87,66 L87,138 Z"/></clipPath></defs>
+        <path d="M5,140 L5,64 C5,22 50,2 50,2 C50,2 95,22 95,64 L95,140 Z" fill="none" stroke="#C9974E" stroke-width="5"/>
+        <path d="M13,138 L13,66 C13,28 50,10 50,10 C50,10 87,28 87,66 L87,138 Z" fill="none" stroke="#C9974E" stroke-width="2.5"/>
+        <g clip-path="url(#nc)" stroke="#C9974E" stroke-width="1.5" opacity="0.7">
+          <line x1="-40" y1="138" x2="88" y2="10"/><line x1="-20" y1="138" x2="108" y2="10"/>
+          <line x1="0" y1="138" x2="128" y2="10"/><line x1="33" y1="138" x2="161" y2="10"/>
+          <line x1="53" y1="138" x2="181" y2="10"/><line x1="87" y1="138" x2="215" y2="10"/>
+          <line x1="-40" y1="10" x2="88" y2="138"/><line x1="-20" y1="10" x2="108" y2="138"/>
+          <line x1="0" y1="10" x2="128" y2="138"/><line x1="33" y1="10" x2="161" y2="138"/>
+          <line x1="53" y1="10" x2="181" y2="138"/><line x1="87" y1="10" x2="215" y2="138"/>
+        </g>
+        <line x1="5" y1="140" x2="95" y2="140" stroke="#C9974E" stroke-width="5"/>
+      </svg>
+      <div class="nav-brand">خوارزم<br>الحجاز</div>
+    </a>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="filterProps('all',this)">جميع العقارات</button>
+      <button class="nav-link" onclick="filterProps('villa',this)">فلل</button>
+      <button class="nav-link" onclick="filterProps('apt',this)">شقق</button>
+      <button class="nav-link" onclick="filterProps('land',this)">أراضي</button>
+      <button class="nav-link" onclick="filterProps('comm',this)">تجاري</button>
+    </div>
+    <a href="landing-page.html" class="nav-cta">سجّل اهتمامك</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-arch-bg" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5,140 L5,64 C5,22 50,2 50,2 C50,2 95,22 95,64 L95,140 Z" fill="none" stroke="#C9974E" stroke-width="2"/>
+  </svg>
+  <div class="hero-label">المجلة العقارية الرقمية</div>
+  <h1>اكتشف <span>أرقى العقارات</span><br>في منطقة الحجاز</h1>
+  <p>نخبة مختارة من الفرص العقارية المتميزة بإشراف فريق خوارزم الحجاز المتخصص</p>
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num" id="statAll">0</div><div class="stat-lbl">إجمالي العقارات</div></div>
+    <div class="stat-item"><div class="stat-num" id="statSale">0</div><div class="stat-lbl">للبيع</div></div>
+    <div class="stat-item"><div class="stat-num" id="statRent">0</div><div class="stat-lbl">للإيجار</div></div>
+    <div class="stat-item"><div class="stat-num" id="statInvest">0</div><div class="stat-lbl">فرص استثمارية</div></div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-wrap">
+  <div class="filters-bar">
+    <span class="filter-label">الفئة:</span>
+    <button class="filter-btn active" onclick="filterStatus('all',this)">الكل</button>
+    <button class="filter-btn" onclick="filterStatus('للبيع',this)">للبيع</button>
+    <button class="filter-btn" onclick="filterStatus('للإيجار',this)">للإيجار</button>
+    <button class="filter-btn" onclick="filterStatus('استثمار',this)">استثمار</button>
+    <div class="filter-sep"></div>
+    <span class="filter-label">الموقع:</span>
+    <button class="filter-btn active" onclick="filterCity('all',this)">الكل</button>
+    <button class="filter-btn" onclick="filterCity('جدة',this)">جدة</button>
+    <button class="filter-btn" onclick="filterCity('مكة',this)">مكة</button>
+    <button class="filter-btn" onclick="filterCity('الطائف',this)">الطائف</button>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="ابحث عن عقار..." oninput="searchProps()">
+    </div>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="grid-wrap">
+  <div class="grid-header">
+    <div class="grid-count">عرض <span id="showCount">0</span> عقار</div>
+    <div style="font-size:0.78rem;color:var(--text-dim);">آخر تحديث: <span id="lastUpdate"></span></div>
+  </div>
+  <div class="prop-grid" id="propGrid"></div>
+</div>
+
+<!-- INTEREST MODAL -->
+<div class="overlay" id="interestOverlay">
+  <div class="modal">
+    <button class="modal-close-x" onclick="closeInterest()">✕</button>
+    <div class="modal-prop-info" id="modalPropInfo">
+      <svg class="mpi-arch" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5,140 L5,64 C5,22 50,2 50,2 C50,2 95,22 95,64 L95,140 Z" fill="none" stroke="#C9974E" stroke-width="6"/>
+        <path d="M15,140 L15,68 C15,32 50,14 50,14 C50,14 85,32 85,68 L85,140 Z" fill="none" stroke="#C9974E" stroke-width="3"/>
+      </svg>
+      <div>
+        <div class="mpi-title" id="modalTitle">—</div>
+        <div class="mpi-loc" id="modalLoc">—</div>
+      </div>
+    </div>
+    <h3>أبدِ اهتمامك بهذا العقار</h3>
+    <p>أدخل بياناتك وسيتواصل معك أحد مستشارينا المتخصصين في أقرب وقت</p>
+    <form id="interestForm" novalidate>
+      <input type="hidden" id="hiddenPropId">
+      <div class="mfg">
+        <label for="mName">الاسم الكامل <span class="req">*</span></label>
+        <input type="text" id="mName" placeholder="اسمك الكريم" required>
+      </div>
+      <div class="mfg">
+        <label for="mPhone">رقم الجوال <span class="req">*</span></label>
+        <input type="tel" id="mPhone" placeholder="05XXXXXXXX" required dir="ltr">
+      </div>
+      <div class="mfg">
+        <label for="mIntent">غرض التواصل <span class="req">*</span></label>
+        <select id="mIntent" required>
+          <option value="">— اختر —</option>
+          <option>شراء العقار</option>
+          <option>الاستفسار عن السعر</option>
+          <option>طلب جولة ميدانية</option>
+          <option>التفاوض</option>
+          <option>استثمار</option>
+        </select>
+      </div>
+      <div class="mfg">
+        <label for="mNotes">ملاحظات</label>
+        <textarea id="mNotes" placeholder="أي تفاصيل إضافية..."></textarea>
+      </div>
+      <button type="submit" class="modal-submit" id="modalSubmit">إرسال الطلب</button>
+    </form>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+  <div class="suc-box">
+    <div class="icon">✅</div>
+    <h3>تم استلام طلبك!</h3>
+    <p>شكراً لاهتمامك بهذا العقار<br>سيتواصل معك مستشارنا خلال 24 ساعة</p>
+    <button class="suc-close" onclick="closeSuc()">حسناً، شكراً</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <svg class="footer-arch" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5,140 L5,64 C5,22 50,2 50,2 C50,2 95,22 95,64 L95,140 Z" fill="none" stroke="#C9974E" stroke-width="6"/>
+      </svg>
+      <div class="footer-brand">خوارزم الحجاز</div>
+    </div>
+    <div class="footer-links">
+      <a href="landing-page.html">سجّل اهتمامك</a>
+      <a href="https://wa.me/966536633512" target="_blank">تواصل عبر واتساب</a>
+      <a href="#">حقوق ملكية</a>
+    </div>
+    <div class="footer-copy">جميع الحقوق محفوظة © خوارزم الحجاز 2025 | شركة تسويق عقاري متخصصة</div>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════
+   ضع رابط Google Apps Script بعد نشره هنا:
+   ════════════════════════════════════════════════ */
+const SHEET_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+/* ════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════
+   📋 قائمة العقارات — عدّل هنا لإضافة / تعديل عقارات
+   ═══════════════════════════════════════════
+   الحقول المتاحة:
+   ─────────────────────────────────────
+   id        : رقم فريد (لا تكرره)
+   title     : عنوان العقار
+   type      : نوع الفئة → villa | apt | land | comm
+   typeLabel : تسمية الفئة بالعربي (تظهر على الكارد)
+   status    : للبيع | للإيجار | استثمار
+   city      : المدينة (جدة / مكة / الطائف / ...)
+   location  : الموقع التفصيلي
+   price     : السعر بالأرقام العربية
+   priceNote : ملاحظة السعر (ريال سعودي / سنوياً / ...)
+   area      : المساحة بالمتر
+   beds      : عدد الغرف (null إذا لا ينطبق)
+   baths     : عدد دورات المياه (null إذا لا ينطبق)
+   floors    : عدد الأدوار (null إذا لا ينطبق)
+   description: وصف العقار
+   featured  : true = مميز بنجمة
+   ═══════════════════════════════════════════ */
+const PROPERTIES = [
+  {
+    id:1, title:"فيلا فاخرة بحي الروضة", type:"villa", typeLabel:"فيلا",
+    status:"للبيع", city:"جدة", location:"جدة — حي الروضة",
+    price:"٣٬٨٠٠٬٠٠٠", priceNote:"ريال سعودي",
+    area:480, beds:6, baths:5, floors:3,
+    description:"فيلا فاخرة بتشطيبات يورو عالية الجودة، مسبح خاص، حديقة منسّقة، موقف سيارتين مسقّف. موقع مميز قرب جميع الخدمات.",
+    featured:true
+  },
+  {
+    id:2, title:"شقة مميزة في برج الياسمين", type:"apt", typeLabel:"شقة",
+    status:"للبيع", city:"جدة", location:"جدة — حي الشاطئ",
+    price:"٩٨٠٬٠٠٠", priceNote:"ريال سعودي",
+    area:175, beds:3, baths:2, floors:null,
+    description:"شقة بإطلالة بحرية خلاّبة، تشطيب فندقي كامل، تكييف مركزي، بلكونة واسعة. الدور الثامن عشر.",
+    featured:false
+  },
+  {
+    id:3, title:"أرض تجارية على طريق المدينة", type:"land", typeLabel:"أرض",
+    status:"للبيع", city:"جدة", location:"جدة — طريق المدينة المنورة",
+    price:"٥٬٢٠٠٬٠٠٠", priceNote:"ريال سعودي",
+    area:1200, beds:null, baths:null, floors:null,
+    description:"أرض تجارية استراتيجية على الشارع الرئيسي، واجهة 30 متراً، صكّ رسمي، مباشِرة للبناء. فرصة استثمارية نادرة.",
+    featured:true
+  },
+  {
+    id:4, title:"مجمع شقق للاستثمار", type:"apt", typeLabel:"مجمع شقق",
+    status:"استثمار", city:"مكة", location:"مكة المكرمة — العزيزية",
+    price:"٨٬٥٠٠٬٠٠٠", priceNote:"ريال سعودي",
+    area:900, beds:24, baths:24, floors:4,
+    description:"عمارة استثمارية مكوّنة من 24 شقة مفروشة، دخل إيجاري ثابت، قرب من الحرم المكي الشريف بـ 1.2 كم.",
+    featured:true
+  },
+  {
+    id:5, title:"فيلا حديثة في حي الصفا", type:"villa", typeLabel:"فيلا",
+    status:"للبيع", city:"جدة", location:"جدة — حي الصفا",
+    price:"٢٬٤٠٠٬٠٠٠", priceNote:"ريال سعودي",
+    area:360, beds:5, baths:4, floors:2,
+    description:"فيلا بتصميم معماري حديث، غرف واسعة، مطبخ مفتوح فاخر، غرفة سينما، حديقة خاصة.",
+    featured:false
+  },
+  {
+    id:6, title:"محل تجاري في المركز التجاري", type:"comm", typeLabel:"تجاري",
+    status:"للإيجار", city:"جدة", location:"جدة — حي البلد",
+    price:"١٢٠٬٠٠٠", priceNote:"سنوياً",
+    area:85, beds:null, baths:null, floors:null,
+    description:"محل تجاري رئيسي في موقع حيوي، واجهة زجاجية 8 متر، قريب من الواجهة البحرية التاريخية.",
+    featured:false
+  },
+  {
+    id:7, title:"شاليه للإيجار بالطائف", type:"villa", typeLabel:"شاليه",
+    status:"للإيجار", city:"الطائف", location:"الطائف — الهضبة",
+    price:"٤٥٬٠٠٠", priceNote:"سنوياً",
+    area:280, beds:4, baths:3, floors:2,
+    description:"شاليه بإطلالة جبلية خلاّبة على مزارع الورد، هواء منعش، مسبح صيفي، مناسب للعائلات.",
+    featured:false
+  },
+  {
+    id:8, title:"أرض سكنية بحي الريان", type:"land", typeLabel:"أرض",
+    status:"للبيع", city:"جدة", location:"جدة — حي الريان",
+    price:"١٬١٥٠٬٠٠٠", priceNote:"ريال سعودي",
+    area:600, beds:null, baths:null, floors:null,
+    description:"أرض سكنية بشارعين، واجهة 25 متر، جاهزة للبناء الفوري، صكّ رسمي نظيف بدون تعديات.",
+    featured:false
+  },
+  {
+    id:9, title:"مكتب تنفيذي الدور الخامس", type:"comm", typeLabel:"مكتب",
+    status:"للإيجار", city:"جدة", location:"جدة — حي العروبة",
+    price:"٩٥٬٠٠٠", priceNote:"سنوياً",
+    area:130, beds:null, baths:2, floors:null,
+    description:"مكتب تنفيذي مؤثّث بالكامل، غرفة اجتماعات، استقبال، تكييف مركزي، موقف خاص، إطلالة رائعة.",
+    featured:false
+  }
+];
+/* ═══════════════════════════════════════════
+   نهاية قائمة العقارات
+   ═══════════════════════════════════════════ */
+
+/* ── SVG Property Illustrations ── */
+function archMark(){return`<g opacity="0.06" transform="translate(310,20) scale(0.55)"><path d="M5,140 L5,64 C5,22 50,2 50,2 C50,2 95,22 95,64 L95,140 Z" fill="none" stroke="#C9974E" stroke-width="8"/><line x1="-20" y1="140" x2="95" y2="25" stroke="#C9974E" stroke-width="3"/><line x1="10" y1="140" x2="95" y2="55" stroke="#C9974E" stroke-width="3"/><line x1="40" y1="140" x2="95" y2="85" stroke="#C9974E" stroke-width="3"/><line x1="-20" y1="25" x2="95" y2="140" stroke="#C9974E" stroke-width="3"/><line x1="10" y1="25" x2="95" y2="110" stroke="#C9974E" stroke-width="3"/></g>`;}
+const IMGS={
+  villa:()=>`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#2E1014"/><rect x="80" y="80" width="240" height="110" fill="#3A1317"/><polygon points="60,80 200,20 340,80" fill="#431A1E"/><rect x="170" y="120" width="60" height="70" fill="#200B0E"/><rect x="100" y="100" width="50" height="40" fill="#200B0E" opacity="0.7"/><rect x="250" y="100" width="50" height="40" fill="#200B0E" opacity="0.7"/><line x1="0" y1="190" x2="400" y2="190" stroke="#C9974E" stroke-width="1" opacity="0.3"/>${archMark()}</svg>`,
+  apt:()=>`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#2E1014"/><rect x="100" y="30" width="200" height="170" fill="#3A1317"/><rect x="120" y="50" width="40" height="35" fill="#200B0E" opacity="0.7"/><rect x="175" y="50" width="40" height="35" fill="#200B0E" opacity="0.7"/><rect x="230" y="50" width="40" height="35" fill="#200B0E" opacity="0.7"/><rect x="120" y="100" width="40" height="35" fill="#200B0E" opacity="0.7"/><rect x="175" y="100" width="40" height="35" fill="#200B0E" opacity="0.7"/><rect x="230" y="100" width="40" height="35" fill="#200B0E" opacity="0.7"/><rect x="165" y="150" width="70" height="50" fill="#200B0E"/>${archMark()}</svg>`,
+  land:()=>`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#2E1014"/><rect x="0" y="140" width="400" height="60" fill="#3A1317"/><polygon points="0,140 60,100 140,120 200,90 270,115 340,95 400,110 400,140" fill="#431A1E"/><line x1="0" y1="140" x2="400" y2="140" stroke="#C9974E" stroke-width="1" opacity="0.4"/><line x1="100" y1="140" x2="100" y2="200" stroke="#C9974E" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.3"/><line x1="200" y1="140" x2="200" y2="200" stroke="#C9974E" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.3"/><line x1="300" y1="140" x2="300" y2="200" stroke="#C9974E" stroke-width="0.5" stroke-dasharray="4,4" opacity="0.3"/>${archMark()}</svg>`,
+  comm:()=>`<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" fill="#2E1014"/><rect x="60" y="50" width="280" height="150" fill="#3A1317"/><rect x="60" y="50" width="280" height="30" fill="#431A1E"/><line x1="60" y1="110" x2="340" y2="110" stroke="#C9974E" stroke-width="0.5" opacity="0.3"/><line x1="60" y1="150" x2="340" y2="150" stroke="#C9974E" stroke-width="0.5" opacity="0.3"/><rect x="80" y="60" width="60" height="40" fill="#200B0E" opacity="0.6"/><rect x="155" y="60" width="60" height="40" fill="#200B0E" opacity="0.6"/><rect x="230" y="60" width="60" height="40" fill="#200B0E" opacity="0.6"/><rect x="80" y="120" width="60" height="25" fill="#200B0E" opacity="0.5"/><rect x="155" y="120" width="60" height="25" fill="#200B0E" opacity="0.5"/><rect x="230" y="120" width="60" height="25" fill="#200B0E" opacity="0.5"/>${archMark()}</svg>`
+};
+
+/* ── State ── */
+let activeType='all', activeStatus='all', activeCity='all', searchTerm='';
+
+/* ── Render ── */
+function renderProps(){
+  const q=searchTerm.toLowerCase();
+  const list=PROPERTIES.filter(p=>{
+    const mt=activeType==='all'||p.type===activeType;
+    const ms=activeStatus==='all'||p.status===activeStatus;
+    const mc=activeCity==='all'||p.city.includes(activeCity);
+    const mq=!q||p.title.includes(q)||p.location.includes(q)||p.description.includes(q);
+    return mt&&ms&&mc&&mq;
+  });
+  document.getElementById('showCount').textContent=list.length;
+  const grid=document.getElementById('propGrid');
+  if(!list.length){
+    grid.innerHTML=`<div class="empty-state"><div class="icon">🔍</div><h3>لا توجد عقارات مطابقة</h3><p>جرّب تغيير معايير البحث أو تواصل معنا مباشرةً</p></div>`;
+    return;
+  }
+  grid.innerHTML=list.map((p,i)=>buildCard(p,i)).join('');
+}
+
+function buildCard(p,i){
+  const imgFn=IMGS[p.type]||IMGS.apt;
+  const badgeClass={'للبيع':'badge-sale','للإيجار':'badge-rent','استثمار':'badge-invest'}[p.status]||'badge-sale';
+  const stats=[];
+  if(p.beds)  stats.push(`<div class="cs-item"><div class="cs-val">${p.beds}</div><div class="cs-lbl">${p.type==='apt'&&p.beds>8?'وحدة':'غرفة'}</div></div>`);
+  if(p.baths) stats.push(`<div class="cs-item"><div class="cs-val">${p.baths}</div><div class="cs-lbl">دورة مياه</div></div>`);
+  if(p.area)  stats.push(`<div class="cs-item"><div class="cs-val">${p.area}</div><div class="cs-lbl">م²</div></div>`);
+  if(p.floors)stats.push(`<div class="cs-item"><div class="cs-val">${p.floors}</div><div class="cs-lbl">أدوار</div></div>`);
+  return`<div class="prop-card" style="animation-delay:${i*0.06}s">
+    <div class="card-img">${imgFn()}<div class="card-badge ${badgeClass}">${p.status}</div><div class="card-type-tag">${p.typeLabel}</div></div>
+    <div class="card-body">
+      <div class="card-title">${p.title}${p.featured?' <span style="font-size:.7rem;color:var(--gold);background:var(--gold-d);padding:2px 8px;border-radius:4px;vertical-align:middle;">مميز ⭐</span>':''}</div>
+      <div class="card-location">${p.location}</div>
+      ${stats.length?`<div class="card-stats">${stats.join('')}</div>`:''}
+      <div class="card-desc">${p.description}</div>
+      <div class="card-footer">
+        <div class="card-price">${p.price}<small>${p.priceNote}</small></div>
+        <button class="interest-btn" onclick="openInterest(${p.id})">أبدِ اهتمامك</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── Filter helpers ── */
+function filterProps(type,btn){
+  activeType=type;
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); renderProps();
+}
+function filterStatus(status,btn){
+  activeStatus=status;
+  document.querySelectorAll('.filters-bar .filter-btn').forEach(b=>{
+    if(['الكل','للبيع','للإيجار','استثمار'].includes(b.textContent.trim()))b.classList.remove('active');
+  });
+  btn.classList.add('active'); renderProps();
+}
+function filterCity(city,btn){
+  activeCity=city;
+  document.querySelectorAll('.filters-bar .filter-btn').forEach(b=>{
+    if(['الكل','جدة','مكة','الطائف'].includes(b.textContent.trim()))b.classList.remove('active');
+  });
+  btn.classList.add('active'); renderProps();
+}
+function searchProps(){searchTerm=document.getElementById('searchInput').value;renderProps();}
+
+/* ── Interest Modal ── */
+function openInterest(id){
+  const p=PROPERTIES.find(x=>x.id===id); if(!p)return;
+  document.getElementById('modalTitle').textContent=p.title;
+  document.getElementById('modalLoc').textContent=p.location+' — '+p.status+' — '+p.price+' '+p.priceNote;
+  document.getElementById('hiddenPropId').value=id;
+  document.getElementById('interestForm').reset();
+  document.getElementById('hiddenPropId').value=id;
+  document.getElementById('interestOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeInterest(){document.getElementById('interestOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeSuc(){document.getElementById('successModal').classList.remove('open');}
+
+document.getElementById('interestForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const name=document.getElementById('mName').value.trim();
+  const phone=document.getElementById('mPhone').value.trim();
+  const intent=document.getElementById('mIntent').value;
+  if(!name||!phone||!intent){alert('الرجاء تعبئة الحقول الإلزامية');return;}
+  if(!/^05\d{8}$/.test(phone.replace(/\s/g,''))){alert('رقم الجوال غير صحيح');return;}
+  const propId=document.getElementById('hiddenPropId').value;
+  const prop=PROPERTIES.find(p=>p.id==propId);
+  const btn=document.getElementById('modalSubmit');
+  btn.disabled=true;btn.textContent='جاري الإرسال...';
+  const payload={
+    timestamp:new Date().toLocaleString('ar-SA',{timeZone:'Asia/Riyadh'}),
+    source:'المجلة العقارية',
+    propId,propTitle:prop?.title,propLocation:prop?.location,
+    name,phone,intent,
+    notes:document.getElementById('mNotes').value
+  };
+  if(SHEET_URL!=='https://script.google.com/macros/s/AKfycbyR10yzNog5icpEQMoySoubAbgeU609DaOoH8UyMKYOh5lki3ttRlh8wElP_NSZ3MWRCA/exec'){
+    try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}
+    catch(err){console.warn(err);}
+  }
+  btn.disabled=false;btn.textContent='إرسال الطلب';
+  closeInterest();
+  document.getElementById('successModal').classList.add('open');
+});
+
+document.getElementById('interestOverlay').addEventListener('click',function(e){if(e.target===this)closeInterest();});
+
+/* ── Stats & Init ── */
+function updateStats(){
+  document.getElementById('statAll').textContent=PROPERTIES.length;
+  document.getElementById('statSale').textContent=PROPERTIES.filter(p=>p.status==='للبيع').length;
+  document.getElementById('statRent').textContent=PROPERTIES.filter(p=>p.status==='للإيجار').length;
+  document.getElementById('statInvest').textContent=PROPERTIES.filter(p=>p.status==='استثمار').length;
+}
+document.getElementById('lastUpdate').textContent=new Date().toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Riyadh'});
+updateStats();
+renderProps();
+</script>
+</body>
+</html>
